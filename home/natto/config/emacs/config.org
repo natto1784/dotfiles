@@ -22,7 +22,6 @@
 (xterm-mouse-mode 1)
 (electric-pair-mode)
 (setq ring-bell-function 'ignore
-      gc-cons-threshold most-positive-fixnum
       initial-major-mode 'fundamental-mode)
 #+end_src
 
