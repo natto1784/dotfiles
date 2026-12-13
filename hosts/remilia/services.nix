@@ -28,7 +28,12 @@ in
       appendHttpConfig = ''
         map $uri $expires {
           default off;
-          ~\.(jpg|jpeg|png|gif|ico)$ 30d;
+          ~\.(jpg|jpeg|png|gif|ico|woff|woff2|ttf|otf)$ 30d;
+        }
+
+        map $http_user_agent $block_ai {
+          default 0;
+          ~*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|CCBot|PerplexityBot|Bytespider|Amazonbot|meta-externalagent|cohere-ai|Diffbot|ImagesiftBot) 1;
         }
       '';
       virtualHosts =
@@ -63,6 +68,19 @@ in
               index = "index.html";
             };
             serverAliases = [ "www.${domain}" ];
+
+            extraConfig = ''
+              expires $expires;
+
+              # Block AI bots
+              if ($block_ai) {
+                return 403;
+              }
+
+              # Declare AI policy
+              add_header X-Robots-Tag "noai, noimageai";
+              add_header Permissions-Policy "interest-cohort=()";
+            '';
           };
 
           # MPD server
