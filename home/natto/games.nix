@@ -2,7 +2,7 @@
 {
   home.packages = with pkgs; [
     # Wine and games and stuff
-    wineWowPackages.stable
+    wineWow64Packages.stable
     steam
     winetricks
     # lutris
