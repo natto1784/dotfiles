@@ -9,7 +9,10 @@
           font-bold = "Fira Mono:style=Bold:pixelsize=18";
         };
         scrollback.lines = 10000;
-        colors = with conf.colors.default; {
+        colors-dark = with conf.colors.default; {
+          blur = "yes";
+          alpha = 0.99;
+          alpha-mode = "all";
           inherit foreground background;
           regular0 = surface1;
           regular1 = red;
