@@ -20,7 +20,7 @@ export default () => {
       .sort((a, b) => a.id - b.id)
       .map(({ id }) =>
         Widget.Button({
-          onClicked: () => hyprland.messageAsync(`dispatch workspace ${id}`),
+          onClicked: () => hyprland.messageAsync(`dispatch hl.dsp.focus({ workspace = "${id}" })`),
           child: Widget.Label(gurmukhiNums[id]),
           className: activeId.as(
             (i) => `${i === id ? "focused" : "unfocused"}`,
