@@ -26,6 +26,7 @@
     kernelModules = [
       "kvm-intel"
       "i2c-dev"
+      "xe"
     ];
     #   extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback r8125 ddcci-driver ];
     extraModulePackages = with config.boot.kernelPackages; [
@@ -33,7 +34,7 @@
       r8125
     ];
     blacklistedKernelModules = [ "r8169" ];
-    extraModprobeConfig = ''options snd-intel-dspcfg dsp_driver=1 '';
+    extraModprobeConfig = "options snd-intel-dspcfg dsp_driver=1 ";
 
     resumeDevice = "/dev/disk/by-uuid/3770e3bd-a200-4e36-b3a5-4963d13865f9";
 
