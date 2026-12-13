@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  gtk = {
+  gtk = rec {
     enable = true;
     theme = {
       name = "catppuccin-mocha-teal-standard";
@@ -9,6 +9,7 @@
         variant = "mocha";
       };
     };
+    gtk4.theme = theme;
     iconTheme = {
       package = pkgs.papirus-icon-theme;
       name = "Papirus-Dark";
