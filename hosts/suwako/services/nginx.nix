@@ -4,7 +4,12 @@ let
   rxnd2 = conf.network.addresses.domain.rxnd2;
   simmu = conf.network.addresses.domain.simmu;
 in
+with conf.network.addresses.wireguard.ips;
 {
+
+  users.users.nginx.extraGroups = [ config.users.groups.anubis.name ];
+  services.anubis.instances.git.settings.TARGET = "http://${suwako}:5001";
+
   services.nginx = {
     enable = true;
     appendHttpConfig = ''
@@ -35,7 +40,6 @@ in
             };
           };
       in
-      with conf.network.addresses.wireguard.ips;
       {
 
         "${rxnd2}" = {
@@ -77,10 +81,16 @@ in
         };
 
         # Gitea
-        "git.${domain}" = genericHttpRProxy {
-          addr = "http://${suwako}:5001";
-          conf = "client_max_body_size 64M;";
+        "git.${domain}" = {
+          enableACME = true;
+          forceSSL = true;
+          locations."/" = {
+            proxyPass = "http://unix:${config.services.anubis.instances.git.settings.BIND}";
+            recommendedProxySettings = true;
+            extraConfig = "client_max_body_size 64M;";
+          };
         };
+
         "map.${domain}" = genericHttpRProxy {
           addr = "http://${suwako}:8123";
         };
