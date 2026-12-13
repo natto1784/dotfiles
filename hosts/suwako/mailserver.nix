@@ -14,14 +14,16 @@
       sendingFqdn = fqdn;
       x509.useACMEHost = fqdn;
       domains = [ domain ];
-      loginAccounts = {
+      accounts = {
         "me@${domain}" = {
           hashedPasswordFile = "/var/secrets/me@${domain}.key";
         };
       };
-      enablePop3 = false;
-      enablePop3Ssl = false;
+      listeners = {
+        pop3.enable = false;
+        pop3s.enable = false;
+      };
     };
 
-    services.unbound.enable = true;
+  services.unbound.enable = true;
 }
