@@ -11,7 +11,7 @@ in
       dataDir = "${home}/.config/mpd";
       network = {
         startWhenNeeded = true;
-        listenAddress = "any";
+        listenAddress = "127.0.0.1";
         port = 6600;
       };
       extraConfig = builtins.readFile ./config/mpd/mpd.conf;
@@ -32,9 +32,9 @@ in
 
     mpdris2 = {
       inherit (mpd) enable;
-      mpd = {
-        inherit (mpd) musicDirectory;
-        host = "localhost";
+      settings = {
+        Library.music_dir = mpd.musicDirectory;
+        Connection.host = "localhost";
       };
     };
   };
@@ -67,7 +67,7 @@ in
   home = {
     packages = with pkgs; [
       spotify
-      mpc_cli
+      mpc
       (ncmpcpp.override {
         visualizerSupport = true;
         clockSupport = true;
