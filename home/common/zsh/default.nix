@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, config, ... }:
 {
   programs.zsh = {
     enable = true;
@@ -8,6 +8,7 @@
       size = 30000;
       save = size;
     };
+    dotDir = config.home.homeDirectory;
     autosuggestion.enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
