@@ -2,6 +2,7 @@
   flake,
   pkgs,
   config,
+  inputs,
   ...
 }:
 {
@@ -16,7 +17,7 @@
       imagemagick
 
       # Utils
-      neofetch
+      fastfetch
       rage
       curl
       yt-dlp
@@ -28,18 +29,18 @@
       steam-run
 
       # GUI
-      vesktop
-      (xfce.thunar.override {
-        thunarPlugins = with xfce; [
+      discord
+      (thunar.override {
+        thunarPlugins = [
           thunar-media-tags-plugin
           thunar-volman
           thunar-archive-plugin
         ];
       })
-      xfce.xfconf
-      xfce.tumbler
+      xfconf
+      tumbler
       qbittorrent
-      hexchat
+      # hexchat
       dunst
       zenity
 
