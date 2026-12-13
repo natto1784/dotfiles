@@ -12,9 +12,8 @@
       stateVersion = 3;
       fqdn = "mail.${domain}";
       sendingFqdn = fqdn;
+      x509.useACMEHost = fqdn;
       domains = [ domain ];
-      certificateDomains = [ "mail.${domain}" ];
-      certificateScheme = "acme-nginx";
       loginAccounts = {
         "me@${domain}" = {
           hashedPasswordFile = "/var/secrets/me@${domain}.key";
