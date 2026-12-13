@@ -22,4 +22,6 @@
       enablePop3 = false;
       enablePop3Ssl = false;
     };
+
+    services.unbound.enable = true;
 }
