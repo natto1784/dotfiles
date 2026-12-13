@@ -17,6 +17,8 @@
       natto = "weirdnatto.in";
       amneesh = "amneesh.com";
       chutiya = "chutiya.online";
+      rxnd2 = "rxnd2.world";
+      simmu = "simmu.live";
     };
   };
 
