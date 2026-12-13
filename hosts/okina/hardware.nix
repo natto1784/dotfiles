@@ -69,7 +69,10 @@
       extraPackages = with pkgs; [
         intel-media-driver
         intel-compute-runtime
+        intel-vaapi-driver
+        intel-graphics-compiler
         vpl-gpu-rt
+        level-zero
       ];
     };
   };
