@@ -80,6 +80,10 @@ in
           addr = "http://${suwako}:8000";
           conf = "client_max_body_size 512M;";
         };
+
+        "touch.${simmu}" = genericHttpRProxy {
+          addr = "http://${suwako}:6767";
+        };
       };
   };
 }

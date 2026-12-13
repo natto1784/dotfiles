@@ -79,6 +79,7 @@ in
       modules = [
         ./suwako
         inputs.mailserver.nixosModules.mailserver
+        inputs.touch.nixosModules.default
       ]
       ++ commonModules;
     };

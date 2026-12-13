@@ -32,5 +32,13 @@
         forgejo-map forgejo forgejo
       '';
     };
+
+    touch = {
+      enable = true;
+      port = 6767;
+      stateDir = "/var/lib/touch";
+      imageUrl = "https://f.atamaka.dev/images/simmuu-avatar-1024.png";
+      openFirewall = true;
+    };
   };
 }

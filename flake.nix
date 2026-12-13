@@ -86,5 +86,7 @@
     ags.url = "github:Aylur/ags/v1";
 
     nixgl.url = "github:nix-community/nixGL";
+
+    touch.url = "git+https://git.atamaka.dev/atamakahere/touch.git";
   };
 }
