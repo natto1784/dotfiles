@@ -8,7 +8,10 @@
 let
   domain = conf.network.addresses.domain.natto;
 in
+with conf.network.addresses.wireguard.ips;
 {
+  users.users.nginx.extraGroups = [ config.users.groups.anubis.name ];
+
   services = {
     cron.enable = true;
     openssh = {
@@ -19,6 +22,9 @@ in
         22002
       ];
     };
+
+    anubis.instances.natto.settings.TARGET = "http://localhost:6767";
+
     nginx = {
       enable = true;
       clientMaxBodySize = "512m";
@@ -58,28 +64,33 @@ in
               };
             };
         in
-        with conf.network.addresses.wireguard.ips;
         {
+          "${domain}-internal" = {
+            listen = [
+              {
+                addr = "localhost";
+                port = 6767;
+              }
+            ];
+            root = "/var/lib/site";
+            locations."/".index = "index.html";
+            extraConfig = ''
+              expires $expires;
+              add_header X-Robots-Tag "noai, noimageai";
+              add_header Permissions-Policy "interest-cohort=()";
+            '';
+          };
+
           "${domain}" = {
             addSSL = true;
             enableACME = true;
             locations."/" = {
-              root = "/var/lib/site";
-              index = "index.html";
+              proxyPass = "http://unix:${config.services.anubis.instances.natto.settings.BIND}";
+              recommendedProxySettings = true;
             };
             serverAliases = [ "www.${domain}" ];
-
             extraConfig = ''
-              expires $expires;
-
-              # Block AI bots
-              if ($block_ai) {
-                return 403;
-              }
-
-              # Declare AI policy
-              add_header X-Robots-Tag "noai, noimageai";
-              add_header Permissions-Policy "interest-cohort=()";
+              if ($block_ai) { return 403; }
             '';
           };
 
