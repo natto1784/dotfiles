@@ -1,6 +1,4 @@
 {
-  config,
-  pkgs,
   conf,
   ...
 }:
@@ -49,7 +47,7 @@
       label = [
         {
           monitor = "";
-          text = "Layout: $LAYOUT";
+          text = "Layout: $LAYOUT<br/>Press rctrl to switch layouts";
           font_size = 25;
           color = "0x${text}";
           position = "30, -30";
