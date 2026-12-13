@@ -1,9 +1,12 @@
 {
   config,
+  inputs,
+  pkgs,
   ...
 }:
 {
   services.hyprpaper = {
+    package = inputs.hyprpaper.packages.${pkgs.system}.hyprpaper;
     enable = true;
 
     settings =
@@ -12,7 +15,12 @@
       in
       {
         preload = [ "${wallpaper}" ];
-        wallpaper = [ ", ${wallpaper}" ];
+        wallpaper = [
+          {
+            monitor = "";
+            path = "${wallpaper}";
+          }
+        ];
       };
   };
 }
