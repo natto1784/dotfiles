@@ -37,7 +37,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
-    stable.url = "github:nixos/nixpkgs/release-24.05";
+    stable.url = "github:nixos/nixpkgs/release-26.11";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
@@ -52,13 +52,13 @@
     };
 
     filehost = {
-      url = "github:natto1784/yamaf";
+      url = "github:natto1784/simpler-filehost";
     };
 
     nix-gaming.url = "github:fufexan/nix-gaming";
 
     nbfc = {
-      url = "github:nbfc-linux/nbfc-linux";
+      url = "github:nbfc-linux/nbfc-linux?dir=pkgbuilds/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -67,13 +67,18 @@
     nvim-overlay.url = "github:nix-community/neovim-nightly-overlay";
 
     hyprland = {
-      type = "git";
-      url = "https://github.com/hyprwm/Hyprland";
-      submodules = true;
+      url = "github:hyprwm/Hyprland";
+      #   inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    hyprpaper = {
+      url = "github:hyprwm/hyprpaper";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     hyprland-contrib = {
       url = "github:hyprwm/contrib";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     agenix.url = "github:ryantm/agenix";
