@@ -1,7 +1,8 @@
-{ conf, ... }:
+{ conf, config, ... }:
 let
   domain = conf.network.addresses.domain.natto;
-  chutiya = conf.network.addresses.domain.chutiya;
+  rxnd2 = conf.network.addresses.domain.rxnd2;
+  simmu = conf.network.addresses.domain.simmu;
 in
 {
   services.nginx = {
@@ -37,17 +38,28 @@ in
       with conf.network.addresses.wireguard.ips;
       {
 
-        "${chutiya}" = {
+        "${rxnd2}" = {
           addSSL = true;
           enableACME = true;
           locations."/" = {
-            root = "/var/lib/chutiya";
+            root = "/var/lib/rxnd2";
             index = "index.html";
           };
-          serverAliases = [ "www.${chutiya}" ];
+          serverAliases = [ "www.${rxnd2}" ];
+        };
+
+        "${simmu}" = {
+          addSSL = true;
+          enableACME = true;
+          locations."/" = {
+            root = "/var/lib/simmu";
+            index = "index.html";
+          };
+          serverAliases = [ "www.${simmu}" ];
         };
 
         "moj.${domain}" = genericHttpRProxy { addr = "https://${suwako}:25565"; };
+        "${config.mailserver.fqdn}".enableACME = true;
 
         "puffer.${domain}" = genericHttpRProxy {
           addr = "http://${suwako}:8080";
@@ -60,7 +72,7 @@ in
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header X-Nginx-Proxy true;
             proxy_set_header X-Forwarded-Proto $scheme;
-            client_max_body_size 100M;
+            client_max_body_size 500M;
           '';
         };
 
@@ -69,15 +81,23 @@ in
           addr = "http://${suwako}:5001";
           conf = "client_max_body_size 64M;";
         };
+        "map.${domain}" = genericHttpRProxy {
+          addr = "http://${suwako}:8123";
+        };
 
         # Personal filehost
-        "f.${chutiya}" = genericHttpRProxy {
+        "f.${rxnd2}" = genericHttpRProxy {
           addr = "http://${suwako}:8001";
           conf = "client_max_body_size 512M;";
         };
 
         "f.${domain}" = genericHttpRProxy {
           addr = "http://${suwako}:8000";
+          conf = "client_max_body_size 512M;";
+        };
+
+        "f.${simmu}" = genericHttpRProxy {
+          addr = "http://${suwako}:8002";
           conf = "client_max_body_size 512M;";
         };
 
