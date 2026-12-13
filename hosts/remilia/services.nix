@@ -68,6 +68,8 @@ in
           # MPD server
           "radio.${domain}" = genericHttpRProxy { addr = "http://${satori}:8001"; };
 
+          "${config.mailserver.fqdn}".enableACME = true;
+
           # Some random music server I once had
           /*
             "radio.${domain}" = {

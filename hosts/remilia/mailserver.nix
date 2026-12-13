@@ -16,9 +16,8 @@
       fqdn = "mail.${domain}";
       sendingFqdn = fqdn;
       domains = [ domain ];
-      certificateDomains = [ "mail.${domain}" ];
-      certificateScheme = "acme-nginx";
-      loginAccounts = {
+      x509.useACMEHost = fqdn;
+      accounts = {
         "natto@${domain}" = {
           hashedPasswordFile = "/var/secrets/natto@${domain}.key";
         };
@@ -29,7 +28,11 @@
           hashedPasswordFile = "/var/secrets/chamar@${domain}.key";
         };
       };
-      enablePop3 = false;
-      enablePop3Ssl = false;
+      listeners = {
+        pop3.enable = false;
+        pop3s.enable = false;
+      };
     };
+
+  services.unbound.enable = true;
 }
