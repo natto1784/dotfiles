@@ -3,7 +3,7 @@
   home = {
     homeDirectory = "/home/natto";
     username = "natto";
-    stateVersion = "22.11";
+    stateVersion = "26.11";
   };
 
   imports = [
