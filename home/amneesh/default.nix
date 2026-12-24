@@ -21,6 +21,7 @@
     ./screen.nix
     ./wayvnc.nix
     ./filehost.nix
+    ./webex.nix
 
     # From personal
     ../natto/ags
