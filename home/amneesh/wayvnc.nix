@@ -1,4 +1,5 @@
 {
+  pkgs,
   ...
 }:
 {
@@ -10,4 +11,7 @@
       port = 5900;
     };
   };
+
+  systemd.user.services.wayvnc.Service.ExecStart =
+    pkgs.lib.mkForce "${pkgs.wayvnc}/bin/wayvnc --keyboard us-colemak_dh";
 }
