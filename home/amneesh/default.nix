@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  inputs,
-  ...
-}:
+{ inputs, pkgs, ... }:
 {
   home = {
     homeDirectory = "/home/amneesh";
@@ -18,6 +13,7 @@
     ./nixgl.nix
     ./screen.nix
     ./wayvnc.nix
+    ./filehost.nix
 
     # From personal
     ../natto/ags
