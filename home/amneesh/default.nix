@@ -29,5 +29,6 @@
     ../natto/hyprland.nix
     ../natto/tofi.nix
     ../natto/foot.nix
+    ../natto/pdf.nix
   ];
 }
