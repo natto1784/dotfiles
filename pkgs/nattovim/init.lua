@@ -1,5 +1,7 @@
 -- i do not really maintain this anymore since emacs is my main editor now
 vim.api.nvim_set_option("termguicolors", true)
+-- silence vim.F.if_nil deprecation noise from older plugins (toggleterm etc.)
+vim.deprecate = function() end
 local bind = vim.keymap.set
 
 -- SETTINGS
@@ -188,8 +190,8 @@ end
 vim.g.presence_neovim_image_text = "Ballin"
 vim.g.presence_main_image = "file"
 
--- treesitter-nvim
-require'nvim-treesitter.configs'.setup {
+-- treesitter-nvim (new main-module API; configs.lua was removed upstream)
+require'nvim-treesitter'.setup {
     ensure_install = "all",
     highlight = {enable = true, additional_vim_regex_highlighting = true},
     indent = {enable = true}
@@ -319,10 +321,19 @@ local dark = true
 
 require("catppuccin").setup({
     flavour = "mocha",
-    background = {light = "latte", dark = "mocha"}
+    background = {light = "latte", dark = "mocha"},
+    transparent_background = false,
+    term_colors = true,
+    integrations = {
+        treesitter = true,
+        native_lsp = { enabled = true },
+        cmp = true,
+        telescope = true,
+        barbar = true,
+    },
 })
 
-vim.cmd("colorscheme catppuccin")
+vim.cmd("colorscheme catppuccin-mocha")
 
 function hi(hi_var, hi_value) vim.cmd("hi " .. hi_var .. " " .. hi_value) end
 
